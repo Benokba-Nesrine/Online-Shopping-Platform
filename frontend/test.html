@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Shopping Platform - Frontend Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f5f6fa;
+            color: #2f3640;
+        }
+        header {
+            background-color: #273c75;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .price {
+            font-size: 1.2em;
+            color: #44bd32;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        button {
+            background-color: #273c75;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #192a56;
+        }
+        .cart-box {
+            margin-top: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h2>Online Shop</h2>
+        <nav>
+            <a href="#catalog">Catalog</a>
+            <a href="#cart">Cart (<span id="cart-count">0</span>)</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h3 id="catalog">Product Catalog</h3>
+        <div class="products">
+            <div class="card">
+                <h4>Wireless Headphones</h4>
+                <p>Noise-cancelling over-ear headphones.</p>
+                <div class="price">$59.99</div>
+                <button onclick="addToCart('Wireless Headphones', 59.99)">Add to Cart</button>
+            </div>
+
+            <div class="card">
+                <h4>Mechanical Keyboard</h4>
+                <p>Backlit compact keyboard for work and gaming.</p>
+                <div class="price">$89.99</div>
+                <button onclick="addToCart('Mechanical Keyboard', 89.99)">Add to Cart</button>
+            </div>
+
+            <div class="card">
+                <h4>USB-C Hub</h4>
+                <p>7-in-1 adapter with HDMI and fast charging.</p>
+                <div class="price">$34.50</div>
+                <button onclick="addToCart('USB-C Hub', 34.50)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="cart-box" id="cart">
+            <h3>Shopping Cart</h3>
+            <ul id="cart-items">
+                <li>Your cart is empty.</li>
+            </ul>
+            <p><strong>Total: $<span id="cart-total">0.00</span></strong></p>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const list = document.getElementById('cart-items');
+            const count = document.getElementById('cart-count');
+            const totalEl = document.getElementById('cart-total');
+
+            list.innerHTML = '';
+            let total = 0;
+
+            cart.forEach(item => {
+                total += item.price;
+                const li = document.createElement('li');
+                li.textContent = `${item.name} - $${item.price.toFixed(2)}`;
+                list.appendChild(li);
+            });
+
+            count.textContent = cart.length;
+            totalEl.textContent = total.toFixed(2);
+        }
+    </script>
+
+</body>
+</html>
